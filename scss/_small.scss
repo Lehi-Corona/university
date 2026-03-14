@@ -1,0 +1,293 @@
+/* Prevent adjustments of font size after orientation changes in IE on Windows Phone and in iOS.  */
+html {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+/*  Apply a natural box layout model to all elements  */
+* {
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+} // end all elements
+
+
+/* --------------------------- BODY --------------------------- */
+body {
+    font-family: $defaultFont;
+    font-weight: $lightWeight;
+    min-width: 320px;
+    background-color: #f8fafc;
+    color: #0f172a;
+    display: grid;
+    grid-template-areas:
+        "header"
+        "main"
+        "footer"
+        "nav";
+    grid-template-rows: auto 1fr auto auto;
+}
+
+
+/* --------------------------- HEADER --------------------------- */
+#headerWrapper {
+    border-bottom: 4px solid $secondaryColor;
+    background-color: $primaryColor;
+    grid-area: header;
+}
+header {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    column-gap: 20px;
+    align-items: center; //vertically
+    padding: .5rem $gutter;
+    span {
+        font-size: 1.6rem;
+        font-weight: $normalWeight;
+        color: $secondaryColor;
+        padding-left: 12px;
+    }
+} // end header
+
+.nav-open {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+    justify-self: end;
+    text-decoration: none;
+}
+
+.nav-open span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: #fff;
+}
+
+/* --------------------------- NAVIGATION STUFF GOES HERE --------------------------- */
+#navWrapper {
+    background-color: $accentColor;
+    grid-area: nav;
+}
+
+nav {
+    position: relative;
+    padding: 0.3rem $gutter 0.6rem;
+}
+
+#navWrapper {
+    min-height: auto;
+}
+
+.nav-close {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.9rem;
+    margin: 0 $gutter 0;
+    border-radius: 999px;
+    background-color: #fff;
+    color: $primaryColor;
+    font-weight: $normalWeight;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.nav-close .close-icon {
+    font-weight: $normalWeight;
+}
+
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 2rem;
+    display: none;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+nav li {
+    display: block;
+}
+
+nav a {
+    display: block;
+    padding: 1rem $gutter;
+    text-decoration: none;
+    color: #fff;
+    font-weight: $normalWeight;
+    font-size: 1.2rem;
+    letter-spacing: 0.02em;
+}
+
+nav li.active a {
+    color: $secondaryColor;
+}
+
+.nav-list li + li a {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+#navWrapper:target .nav-list {
+    display: flex;
+}
+
+#navWrapper:target .nav-close {
+    display: inline-flex;
+}
+
+#navWrapper:target {
+    min-height: 100vh;
+}
+
+#navWrapper:target nav {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#navWrapper:target .nav-list {
+    flex: 0 0 auto;
+    justify-content: flex-start;
+}
+
+
+/* --------------------------- MAIN --------------------------- */
+#mainWrapper {
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    grid-area: main;
+}
+
+main {
+    padding: 1rem $gutter 2rem;
+    h1 {
+        padding: 1rem 0 0.5rem 0;
+        font-size: 1.6rem;
+        color: $primaryColor;
+        font-weight: $normalWeight;
+    }
+    p {
+        padding: 0.25rem 0 1rem 0;
+        color: #334155;
+        line-height: $leading;
+    }
+}// end main
+
+.admissions-form {
+    background-color: #fff;
+    border: 1px solid $greyColor;
+    border-radius: 12px;
+    padding: 1rem;
+    display: grid;
+    gap: 1rem;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+}
+
+.admissions-form h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: $primaryColor;
+}
+
+.admissions-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-weight: $normalWeight;
+    color: #0f172a;
+}
+
+.admissions-form input,
+.admissions-form select {
+    padding: 0.6rem 0.7rem;
+    border-radius: 8px;
+    border: 1px solid #cbd5f5;
+    background-color: #f8fbff;
+    width: 100%;
+}
+
+.admissions-form input:required:invalid:not([type="radio"]):not([type="checkbox"]),
+.admissions-form select:required:invalid,
+.admissions-form textarea:required:invalid {
+    border-color: #fca5a5;
+    background-color: #fff1f2;
+    box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.15);
+}
+
+.admissions-form input:required:valid:not([type="radio"]):not([type="checkbox"]),
+.admissions-form select:required:valid,
+.admissions-form textarea:required:valid {
+    border-color: #86efac;
+    background-color: #f0fdf4;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.12);
+}
+
+.admissions-form input[type="radio"],
+.admissions-form input[type="checkbox"] {
+    width: auto;
+    padding: 0;
+    border-radius: 4px;
+    accent-color: $accentColor;
+}
+
+.choice-group {
+    border: 1px solid #cbd5f5;
+    border-radius: 10px;
+    padding: 0.75rem;
+    display: grid;
+    gap: 0.5rem;
+    background-color: #f8fbff;
+}
+
+.choice-group legend {
+    font-weight: $normalWeight;
+    color: $primaryColor;
+    padding: 0 0.25rem;
+}
+
+.choice-group label {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: $lightWeight;
+}
+
+.submit-button {
+    border: none;
+    padding: 0.85rem 1.2rem;
+    border-radius: 999px;
+    background-color: $secondaryColor;
+    color: $primaryColor;
+    font-weight: $normalWeight;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    justify-self: start;
+}
+
+.submit-button:hover {
+    background-color: #fbbf24;
+}
+
+
+/* --------------------------- FOOTER --------------------------- */
+#footerWrapper {
+    background-color: $primaryColor;
+    grid-area: footer;
+} // end footer wrapper
+
+footer {
+    font-size: .85rem;
+    padding: 1rem $gutter;
+    color: #f8fafc;
+    text-align: center;
+    line-height: $leading;
+    a {color: #f8fafc;}
+}// end footer

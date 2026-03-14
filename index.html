@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<title>Bluecrest University Admissions</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="images/university-logo-1x.svg">
+	<link rel="stylesheet" type="text/css" media="screen" href="css/styles.css">
+
+<!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;500&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+<div id="headerWrapper">
+	<header>
+        <img
+            src="images/university-logo-1x.svg"
+            srcset="images/university-logo-1x.svg 1x, images/university-logo-2x.svg 2x, images/university-logo-3x.svg 3x"
+            alt="Bluecrest University logo">
+		<span>Bluecrest University</span>
+        <a class="nav-open" href="#navWrapper" aria-label="Open navigation menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </a>
+	</header>
+</div><!-- end header wrapper -->
+
+    
+<div id="navWrapper">
+    <nav>
+        <a class="nav-close" href="#headerWrapper" aria-label="Close navigation menu">
+            <span class="close-icon">X</span>
+            Close
+        </a>
+        <ul class="nav-list">
+            <li><a href="#">Students</a></li>
+            <li class="active"><a href="#">Enroll</a></li>
+            <li><a href="#">Academics</a></li>
+            <li><a href="#">Services</a></li>
+        </ul>
+    </nav>
+</div> <!-- end nav wrapper -->
+
+<div id="mainWrapper">
+    <main>
+        <h1>University Admissions Application</h1>
+        <p>Apply to Bluecrest University by completing the form below. Fields marked required must be completed.</p>
+
+        <form method="get" action="thank.html" class="admissions-form" autocomplete="on">
+            
+            <h3>Contact Information</h3>
+            <label>First Name
+                <input type="text" name="firstName" autocomplete="given-name" required>
+            </label>
+            <label>Last Name
+                <input type="text" name="lastName" autocomplete="family-name" required>
+            </label>
+            <label>Cell Phone
+                <input type="tel" name="cellPhone" autocomplete="tel" required>
+            </label>
+            <label>Email
+                <input type="email" name="email" autocomplete="email" required>
+            </label>
+            <label>Address
+                <input type="text" name="address" autocomplete="street-address">
+            </label>
+            <label>City
+                <input type="text" name="city" autocomplete="address-level2">
+            </label>
+            <label>State
+                <input type="text" name="state" autocomplete="address-level1">
+            </label>
+            <label>Zip
+                <input type="text" name="zip" autocomplete="postal-code">
+            </label>
+
+            <h3>Communication Preferences</h3>
+            <fieldset class="choice-group">
+                <legend>Preferred Method</legend>
+                <label><input type="radio" name="contactPreference" value="email" required> Email</label>
+                <label><input type="radio" name="contactPreference" value="text"> Text Message</label>
+                <label><input type="radio" name="contactPreference" value="phone"> Phone Call</label>
+            </fieldset>
+
+            <h3>Education History</h3>
+            <label>Previous School
+                <select name="previousSchool">
+                    <option value="">Select previous school</option>
+                    <option value="Riverbend High School">Riverbend High School</option>
+                    <option value="North Ridge Academy">North Ridge Academy</option>
+                    <option value="Valley Charter">Valley Charter</option>
+                    <option value="Other">Other</option>
+                </select>
+            </label>
+            <label>High School Graduation Date
+                <input type="date" name="graduationDate">
+            </label>
+            <fieldset class="choice-group">
+                <legend>Education Completed</legend>
+                <label><input type="checkbox" name="educationCompleted" value="GED"> GED</label>
+                <label><input type="checkbox" name="educationCompleted" value="High School Diploma"> High School Diploma</label>
+                <label><input type="checkbox" name="educationCompleted" value="Some College"> Some College</label>
+                <label><input type="checkbox" name="educationCompleted" value="Associate Degree"> Associate Degree</label>
+            </fieldset>
+
+            <h3>Account Setup</h3>
+            <label>Username (5-10 letters)
+                <input type="text" name="username" required pattern="[A-Za-z]{5,10}" title="Use 5 to 10 letters only.">
+            </label>
+            <label>Password (at least 6 characters)
+                <input type="password" name="password" required minlength="6">
+            </label>
+
+            <button type="submit" class="submit-button">Enroll</button>
+
+        </form>
+    </main>
+</div><!-- end main wrapper -->
+    
+<div id="footerWrapper">
+    <footer id="pageFooter">
+        <p>&copy; 2026 Bluecrest University &bull; Lehi Corona</p>
+    </footer>
+</div> <!-- end footer wrapper -->
+<script src="scripts.js"></script>
+</body>
+</html>

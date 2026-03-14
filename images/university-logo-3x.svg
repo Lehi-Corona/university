@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 200 200" role="img" aria-label="Bluecrest University">
+  <defs>
+    <linearGradient id="shieldGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#0f2f73"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="28" fill="#facc15"/>
+  <path d="M100 20 L165 50 V110 C165 148 135 175 100 185 C65 175 35 148 35 110 V50 Z" fill="url(#shieldGradient)" stroke="#0b204a" stroke-width="6"/>
+  <path d="M65 85 H135" stroke="#facc15" stroke-width="10" stroke-linecap="round"/>
+  <path d="M75 95 Q100 70 125 95" stroke="#facc15" stroke-width="8" fill="none"/>
+  <circle cx="100" cy="55" r="10" fill="#facc15"/>
+</svg>
